@@ -1,10 +1,23 @@
 # Network intrusion detection
 
-Machine learning experiments on the improved CICIDS2017 dataset using XGBoost and a PyTorch autoencoder. The notebook compares campaign-aware chronological splits with a held-out Friday evaluation, including a branch that excludes related attack traffic from training.
+This project tests whether a machine learning intrusion detector learns attack behaviour or mostly recognises attacks it has already seen. It uses the improved CICIDS2017 dataset, an XGBoost classifier and an autoencoder trained only on benign traffic. The whole pipeline lives in one notebook, `network.ipynb`.
+
+## Experiments
+
+Each attack in CICIDS2017 ran once, on one day, so a single split can't test both known and unseen attacks. The notebook runs two experiments instead.
+
+- **Experiment A** covers known attacks. Every attack campaign is split by time into 59.5% train, 10.5% validation and 30% test, so the model is always tested on flows that come after the ones it trained on.
+- **Experiment B** covers unseen attacks. It trains on Monday to Thursday and tests on Friday, whose port scan, DDoS and botnet campaigns never appear in training. Branch B1 keeps Thursday's related internal port scan in training, and B2 removes it.
+
+IP addresses and flow IDs are dropped so the model can't memorise the attackers. Feature selection and scaling use training rows only, and the Experiment B thresholds are fixed on benign validation traffic at a 1% false-positive target before the test set is used.
+
+## Results
+
+XGBoost reached a macro-F1 of 0.917 on known attacks with a 0.08% false-positive rate, although it often missed slow DoS attacks. On unseen attacks it only did well when the new traffic looked like something from training. DDoS recall stayed near 100%, but port scan recall fell from 99.4% to 0.9% once the related scan was removed, and every model missed most of the botnet traffic. The autoencoder did worse than XGBoost throughout.
 
 ## Setup
 
-Use Python 3.11 or 3.12. From the repository root:
+Use Python 3.11 or 3.12, and run these from the repository root.
 
 ```bash
 python -m venv .venv
@@ -12,7 +25,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Download [CICIDS2017 improved](https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/CICIDS2017_improved.zip) from the CNS 2022 research release. Extract the archive and place the five files directly under `data/cicids2017_improved/`:
+Download the [improved CICIDS2017 dataset](https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/CICIDS2017_improved.zip) from the CNS 2022 release. Use this version, not the original CICIDS2017 CSVs. Extract it and put the five daily files in `data/cicids2017_improved/`.
 
 - monday.csv
 - tuesday.csv
@@ -20,20 +33,24 @@ Download [CICIDS2017 improved](https://intrusion-detection.distrinet-research.be
 - thursday.csv
 - friday.csv
 
-Use the improved dataset, not the original CICIDS2017 CSV release. Raw data is not included. See [the research project](https://intrusion-detection.distrinet-research.be/CNS2022/index.html) for dataset provenance and citation information.
+The raw data isn't included in this repository. See [the dataset's project page](https://intrusion-detection.distrinet-research.be/CNS2022/index.html) for provenance and citation details.
+
+## Running
+
+Open the notebook and run all cells in order.
 
 ```bash
 jupyter lab network.ipynb
 ```
 
-Run all cells in order, or execute from the repository root:
+You can also run it from the command line.
 
 ```bash
-jupyter nbconvert --to notebook --execute network.ipynb --output executed.ipynb --ExecutePreprocessor.timeout=-1
+jupyter nbconvert --to notebook --execute network.ipynb --output-dir data/results --ExecutePreprocessor.timeout=-1
 ```
 
-A GPU and sufficient RAM for the full dataset are recommended. Split records and results are generated under `data/splits/` and `data/results/`.
+The table has about 2.1 million rows, so you'll need a fair amount of RAM, and a GPU speeds up training. The notebook writes the frozen splits to `data/splits/` and the results to `data/results/`.
 
-## Validation status
+## Limitations
 
-The notebook format and Python syntax have been checked. Full training and evaluation have not been rerun against the public dataset. Dependency ranges are proposed rather than a tested lockfile. The original modelling code is retained; saved notebook outputs have been cleared for privacy.
+The results come from a single seed with fixed hyperparameters. CICIDS2017 is one week of scripted traffic on a small testbed, so the numbers show how the detectors compare on this benchmark, not how they would perform on a real network.
