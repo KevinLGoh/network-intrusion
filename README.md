@@ -6,8 +6,9 @@ This project tests whether a machine learning intrusion detector learns attack b
 
 Each attack in CICIDS2017 ran once, on one day, so a single split can't test both known and unseen attacks. The notebook runs two experiments instead.
 
-- **Experiment A** covers known attacks. Every attack campaign is split by time into 59.5% train, 10.5% validation and 30% test, so the model is always tested on flows that come after the ones it trained on.
-- **Experiment B** covers unseen attacks. It trains on Monday to Thursday and tests on Friday, whose port scan, DDoS and botnet campaigns never appear in training. Branch B1 keeps Thursday's related internal port scan in training, and B2 removes it.
+![Experiment A splits flows within each day and class chronologically into 59.5% training, 10.5% validation and 30% testing. Experiment B uses the first 85% of flows in each day and class from Monday to Thursday for training, the last 15% for validation and all of Friday for testing.](figures/experiment-splits.svg)
+
+Experiment A tests on later flows from known attack campaigns. Experiment B tests on Friday's port scan, DDoS and botnet campaigns, which never appear in training. Branch B1 keeps Thursday's related internal port scan in training, and B2 removes it.
 
 IP addresses and flow IDs are dropped so the model can't memorise the attackers. Feature selection and scaling use training rows only, and the Experiment B thresholds are fixed on benign validation traffic at a 1% false-positive target before the test set is used.
 
