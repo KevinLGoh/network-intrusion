@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="title description">
+  <title id="title">False-positive rate and detection recall</title>
+  <desc id="description">Measured false-positive rate and overall attack recall respectively: XGBoost A 0.08% and 99.78%, XGBoost B1 1.74% and 99.33%, XGBoost B2 1.52% and 51.48%, autoencoder A 1.64% and 43.30%, autoencoder B 1.42% and 33.85%.</desc>
+  <rect width="800" height="400" rx="12" fill="#ffffff"/>
+  <g font-family="'Monaspace Neon', 'Monaspace Neon Var', 'Monaspace Neon Frozen', Monaspace, ui-monospace, Menlo, monospace" fill="#172033">
+    <text x="24" y="36" font-size="21" font-weight="bold">False-positive rate and detection recall</text>
+
+    <g transform="translate(0 -28)">
+      <g stroke="#e2e8f0" stroke-width="1">
+        <path d="M92 115 H744 M92 170 H744 M92 225 H744 M92 280 H744 M92 335 H744 M92 115 V335 M255 115 V335 M581 115 V335 M744 115 V335"/>
+      </g>
+      <path d="M418 115 V335" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text x="418" y="103" font-size="12" text-anchor="middle" fill="#475569">1% validation target</text>
+
+      <g font-size="13" fill="#475569">
+        <g text-anchor="end">
+          <text x="79" y="119">100%</text>
+          <text x="79" y="174">75%</text>
+          <text x="79" y="229">50%</text>
+          <text x="79" y="284">25%</text>
+          <text x="79" y="339">0%</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="92" y="357">0%</text>
+          <text x="255" y="357">0.5%</text>
+          <text x="418" y="357">1.0%</text>
+          <text x="581" y="357">1.5%</text>
+          <text x="744" y="357">2.0%</text>
+        </g>
+        <text x="418" y="391" text-anchor="middle">Realised false-positive rate</text>
+        <text x="25" y="225" text-anchor="middle" transform="rotate(-90 25 225)">Detection recall</text>
+      </g>
+
+      <g stroke="#ffffff" stroke-width="2">
+        <circle cx="118.08" cy="115.48" r="6" fill="#2563eb"/>
+        <circle cx="659.24" cy="116.47" r="6" fill="#2563eb"/>
+        <circle cx="587.52" cy="221.74" r="6" fill="#c2410c"/>
+        <circle cx="626.64" cy="239.74" r="6" fill="#0f766e"/>
+        <circle cx="554.92" cy="260.53" r="6" fill="#0f766e"/>
+      </g>
+
+      <g font-size="13">
+        <text x="131" y="132" fill="#2563eb" font-weight="bold">XGBoost A</text>
+        <text x="131" y="149" fill="#475569">0.08%, 99.78%</text>
+
+        <g text-anchor="end">
+          <text x="649" y="138" fill="#2563eb" font-weight="bold">XGBoost B1</text>
+          <text x="649" y="155" fill="#475569">1.74%, 99.33%</text>
+          <text x="574" y="201" fill="#c2410c" font-weight="bold">XGBoost B2</text>
+          <text x="574" y="218" fill="#475569">1.52%, 51.48%</text>
+          <text x="542" y="273" fill="#0f766e" font-weight="bold">Autoencoder B</text>
+          <text x="542" y="290" fill="#475569">1.42%, 33.85%</text>
+        </g>
+
+        <text x="638" y="237" fill="#0f766e" font-weight="bold">Autoencoder A</text>
+        <text x="638" y="254" fill="#475569">1.64%, 43.30%</text>
+      </g>
+    </g>
+  </g>
+</svg>
