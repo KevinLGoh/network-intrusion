@@ -1,0 +1,7 @@
+experiment,destination_port,rounds,seed_count,macro_f1,false_positive_rate_pct,ddos_recall_pct,port_scan_recall_pct,botnet_recall_pct
+A,included,200,3,0.909,,,,
+A,excluded,200,3,0.901,,,,
+B1,included,300,5,,1.8,100.0,100.0,100.0
+B1,excluded,300,5,,1.4,100.0,99.9,83.5
+B2,included,300,5,,1.6,100.0,1.2,96.9
+B2,excluded,300,5,,1.4,100.0,0.2,0.0

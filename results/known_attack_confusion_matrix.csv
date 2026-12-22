@@ -1,0 +1,14 @@
+true_class,Benign,Botnet,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS Slowloris,FTP-Patator,Infiltration,Infiltration port scan,Port scan,SSH-Patator,Web attack
+Benign,427304,0,0,4,3,0,2,1,0,301,28,0,4
+Botnet,0,221,0,0,0,0,0,0,0,0,0,0,0
+DDoS,16,0,28523,0,0,0,5,0,0,0,0,0,0
+DoS GoldenEye,1,0,0,2262,2,6,0,0,0,0,0,0,0
+DoS Hulk,0,0,0,0,47541,0,0,0,0,0,0,0,0
+DoS Slowhttptest,113,0,0,1,16,157,235,0,0,0,0,0,0
+DoS Slowloris,51,0,0,0,0,208,899,0,0,0,0,0,0
+FTP-Patator,0,0,0,0,0,0,0,1192,0,0,0,0,0
+Infiltration,0,0,0,0,0,0,0,0,11,0,0,0,0
+Infiltration port scan,0,0,0,0,0,0,0,0,0,11205,1149,0,0
+Port scan,87,0,0,0,0,0,0,0,0,1124,25975,0,0
+SSH-Patator,2,0,0,0,0,0,0,0,0,0,0,887,0
+Web attack,0,0,0,0,0,0,0,0,0,0,0,0,32

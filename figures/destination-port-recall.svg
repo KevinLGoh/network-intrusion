@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="title description">
+  <title id="title">Friday recall with and without destination port</title>
+  <desc id="description">XGBoost recall averaged over five seeds at 300 rounds. With and without destination port respectively: B1 port scan 100.0%, 99.9%; B2 port scan 1.2%, 0.2%; DDoS in both branches 100.0%, 100.0%; B1 botnet 100.0%, 83.5%; B2 botnet 96.9%, 0.0%.</desc>
+  <rect width="800" height="480" rx="12" fill="#ffffff"/>
+  <g font-family="'Liberation Sans', Arial, Helvetica, sans-serif" fill="#172033">
+    <text x="24" y="36" font-size="21" font-weight="bold">Friday recall with and without destination port</text>
+
+    <g font-size="13" font-weight="bold">
+      <rect x="24" y="55" width="13" height="13" rx="2" fill="#2563eb"/>
+      <text x="44" y="66">With port</text>
+      <rect x="168" y="55" width="13" height="13" rx="2" fill="#c2410c"/>
+      <text x="188" y="66">Without port</text>
+    </g>
+
+    <path d="M224 88 V432 M356.5 88 V432 M489 88 V432 M621.5 88 V432 M754 88 V432" stroke="#e2e8f0" fill="none"/>
+    <g font-size="15" font-weight="bold">
+      <text x="24" y="126">B1: Port scan</text>
+      <text x="24" y="196">B2: Port scan</text>
+      <text x="24" y="266">B1 and B2: DDoS</text>
+      <text x="24" y="336">B1: Botnet</text>
+      <text x="24" y="406">B2: Botnet</text>
+    </g>
+
+    <g fill="#2563eb">
+      <rect x="224" y="96" width="530" height="22" rx="2"/>
+      <rect x="224" y="166" width="6.36" height="22" rx="2"/>
+      <rect x="224" y="236" width="530" height="22" rx="2"/>
+      <rect x="224" y="306" width="530" height="22" rx="2"/>
+      <rect x="224" y="376" width="513.57" height="22" rx="2"/>
+    </g>
+    <g fill="#c2410c">
+      <rect x="224" y="124" width="529.47" height="22" rx="2"/>
+      <rect x="224" y="194" width="1.06" height="22"/>
+      <rect x="224" y="264" width="530" height="22" rx="2"/>
+      <rect x="224" y="334" width="442.55" height="22" rx="2"/>
+    </g>
+
+    <g font-size="13" font-weight="bold">
+      <g fill="#ffffff" text-anchor="end">
+        <text x="745" y="112">100.0%</text>
+        <text x="744.47" y="140">99.9%</text>
+        <text x="745" y="252">100.0%</text>
+        <text x="745" y="280">100.0%</text>
+        <text x="745" y="322">100.0%</text>
+        <text x="728.57" y="392">96.9%</text>
+      </g>
+      <text x="239.36" y="182">1.2%</text>
+      <text x="234.06" y="210">0.2%</text>
+      <text x="675.55" y="350">83.5%</text>
+      <text x="233" y="420" fill="#c2410c">0.0%</text>
+    </g>
+
+    <g font-size="13" text-anchor="middle" fill="#475569">
+      <text x="224" y="455">0%</text>
+      <text x="356.5" y="455">25%</text>
+      <text x="489" y="455">50%</text>
+      <text x="621.5" y="455">75%</text>
+      <text x="754" y="455">100%</text>
+    </g>
+  </g>
+</svg>

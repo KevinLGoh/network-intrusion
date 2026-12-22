@@ -1,0 +1,69 @@
+name: Notebook CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full_data:
+        description: Run on the full CICIDS2017 dataset
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notebook:
+    name: Notebook (${{ matrix.experiment }})
+    if: github.event.action != 'labeled' || github.event.label.name == 'full-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ (inputs.full_data || contains(github.event.pull_request.labels.*.name, 'full-data')) && 360 || 30 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - experiment: main
+            xgboost: '3.3.0'
+          - experiment: port
+            xgboost: '3.4.1'
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install pinned dependencies
+        env:
+          XGBOOST_VERSION: ${{ matrix.xgboost }}
+        run: |
+          python -m pip install "$(sed -n '/^torch==/p' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
+          sed "s/^xgboost==.*/xgboost==$XGBOOST_VERSION/" requirements.txt > "$RUNNER_TEMP/requirements-ci.txt"
+          python -m pip install -r "$RUNNER_TEMP/requirements-ci.txt"
+          python -m pip check
+          python -m ipykernel install --sys-prefix --name network-intrusion
+      - name: Execute and verify notebook
+        env:
+          EXPERIMENT: ${{ matrix.experiment }}
+          FULL_DATA: ${{ inputs.full_data || contains(github.event.pull_request.labels.*.name, 'full-data') }}
+        run: |
+          if [ "$FULL_DATA" = true ]; then
+            python scripts/verify_notebook.py --experiment "$EXPERIMENT" --full-data
+          else
+            python scripts/verify_notebook.py --experiment "$EXPERIMENT"
+          fi
+      - name: Upload notebook and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: notebook-${{ matrix.experiment }}
+          path: data/verification/*/${{ matrix.experiment }}/
+          if-no-files-found: ignore
