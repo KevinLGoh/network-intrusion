@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 359" width="800" height="359" role="img" aria-labelledby="title description">
+  <title id="title">Overall attack detection recall by experiment</title>
+  <desc id="description">Experiment A: XGBoost 99.78%, autoencoder 43.30%. Experiment B1: XGBoost 99.33%, autoencoder 33.85%. Experiment B2: XGBoost 51.48%, with the same autoencoder and recall as B1.</desc>
+  <rect width="800" height="359" rx="12" fill="#ffffff"/>
+  <g font-family="'Liberation Sans', Arial, Helvetica, sans-serif" fill="#172033">
+    <text x="24" y="36" font-size="21" font-weight="bold">Overall attack detection recall by experiment</text>
+
+    <g transform="translate(0 -32)">
+      <g stroke="#e2e8f0" stroke-width="1">
+        <path d="M78 116 H776 M78 168 H776 M78 220 H776 M78 272 H776 M78 324 H776"/>
+      </g>
+      <g font-size="13" text-anchor="end" fill="#475569">
+        <text x="66" y="120">100%</text>
+        <text x="66" y="172">75%</text>
+        <text x="66" y="224">50%</text>
+        <text x="66" y="276">25%</text>
+        <text x="66" y="328">0%</text>
+      </g>
+
+      <g fill="#2563eb">
+        <rect x="126" y="116.46" width="70" height="207.54" rx="3"/>
+        <rect x="350" y="117.39" width="70" height="206.61" rx="3"/>
+      </g>
+      <rect x="574" y="216.92" width="70" height="107.08" rx="3" fill="#c2410c"/>
+      <g fill="#0f766e">
+        <rect x="208" y="233.94" width="70" height="90.06" rx="3"/>
+        <rect x="432" y="253.59" width="70" height="70.41" rx="3"/>
+        <rect x="656" y="253.59" width="70" height="70.41" rx="3"/>
+      </g>
+      <g font-size="13" font-weight="bold" text-anchor="middle">
+        <text x="161" y="106">99.78%</text>
+        <text x="385" y="107">99.33%</text>
+        <text x="609" y="207">51.48%</text>
+        <text x="243" y="224">43.30%</text>
+        <text x="467" y="244">33.85%</text>
+        <text x="691" y="244">33.85%</text>
+      </g>
+      <g font-size="11" fill="#475569" text-anchor="middle">
+        <text x="161" y="342">XGBoost</text>
+        <text x="243" y="342">Autoencoder</text>
+        <text x="385" y="342">XGBoost</text>
+        <text x="467" y="342">Autoencoder</text>
+        <text x="609" y="342">XGBoost</text>
+        <text x="691" y="342">Autoencoder</text>
+      </g>
+      <g font-size="13" font-weight="bold" text-anchor="middle">
+        <text x="202" y="371">A: Known attacks</text>
+        <text x="426" y="371">B1: Related scan seen</text>
+        <text x="650" y="371">B2: Related scan withheld</text>
+      </g>
+    </g>
+  </g>
+</svg>

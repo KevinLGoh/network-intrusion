@@ -2,6 +2,12 @@
 
 This project tests whether a machine learning intrusion detector learns attack behaviour or mostly recognises attacks it has already seen. It uses the improved CICIDS2017 dataset, an XGBoost classifier and an autoencoder trained only on benign traffic. The whole pipeline lives in one notebook, `network.ipynb`.
 
+## Does the model generalise to unseen port scans?
+
+![Horizontal bar chart comparing 99.4% port scan recall with a related training attack (B1) and 0.9% without it (B2).](figures/port-scan-recall.svg)
+
+Removing Thursday's related internal port scan from training reduced XGBoost's recall on Friday's port scan from **99.4% to 0.9%**, a drop of 98.5 percentage points. Both branches use the same Friday test set and a 1% false-positive target on validation traffic. The result suggests that the detector relies heavily on having seen similar scanning behaviour during training.
+
 ## Experiments
 
 Each attack in CICIDS2017 ran once, on one day, so a single split can't test both known and unseen attacks. The notebook runs two experiments instead.
@@ -14,7 +20,23 @@ IP addresses and flow IDs are dropped so the model can't memorise the attackers.
 
 ## Results
 
-XGBoost reached a macro-F1 of 0.917 on known attacks with a 0.08% false-positive rate, although it often missed slow DoS attacks. On unseen attacks it only did well when the new traffic looked like something from training. DDoS recall stayed near 100%, but port scan recall fell from 99.4% to 0.9% once the related scan was removed, and every model missed most of the botnet traffic. The autoencoder did worse than XGBoost throughout.
+![Grouped bar chart comparing XGBoost B1, XGBoost B2 and the autoencoder on DDoS, port scan and botnet traffic.](figures/unseen-attack-recall.svg)
+
+XGBoost detected nearly all DDoS flows in both branches. Every detector missed most botnet traffic. The autoencoder detected more port scans than B2, but its overall recall was lower than both XGBoost branches.
+
+![Experiment A XGBoost confusion matrix showing raw flow counts, shaded by the proportion of each true class. Slow DoS attacks are frequently confused with one another and with benign traffic.](figures/known-attack-confusion-matrix.svg)
+
+XGBoost achieved a macro-F1 of 0.917 on known attacks. Slow HTTP attacks were its weakest classes, with many Slowhttptest flows classified as Slowloris or benign. Heartbleed is excluded from the matrix because too few flows support reliable per-class reporting.
+
+![Bar chart of overall attack detection recall for XGBoost and the autoencoder in Experiments A, B1 and B2.](figures/recall-by-experiment.svg)
+
+Recall here measures whether an attack flow was flagged, regardless of the predicted attack family. The same Experiment B autoencoder is used in B1 and B2 because both have the same benign training pool.
+
+![Scatter plot of realised false-positive rate against overall attack recall for XGBoost and the autoencoder in Experiments A and B.](figures/false-positive-recall.svg)
+
+XGBoost's false-positive rate was 0.08% on known attacks, rising to 1.74% in B1 and 1.52% in B2. The models in Experiment B all exceeded the 1% false-positive target set on validation traffic, showing how the operating point can shift when benign traffic changes.
+
+The figures use the recorded results from the project report (Tables 1 and 3 and Appendix B).
 
 ## Setup
 

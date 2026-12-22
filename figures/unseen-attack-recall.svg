@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" width="800" height="424" role="img" aria-labelledby="title description">
+  <title id="title">Friday recall by unseen attack family</title>
+  <desc id="description">Friday recall for XGBoost B1, XGBoost B2 and the autoencoder respectively: DDoS 99.99%, 100%, 56.52%; port scan 99.37%, 0.85%, 10.29%; botnet 9.51%, 13.72%, 5.98%.</desc>
+  <rect width="800" height="424" rx="12" fill="#ffffff"/>
+  <g font-family="'Liberation Sans', Arial, Helvetica, sans-serif" fill="#172033">
+    <text x="24" y="36" font-size="21" font-weight="bold">Friday recall by unseen attack family</text>
+
+    <g transform="translate(0 -24)">
+      <g font-size="13" font-weight="bold">
+        <rect x="24" y="80" width="13" height="13" rx="2" fill="#2563eb"/>
+        <text x="44" y="91">XGBoost B1</text>
+        <rect x="184" y="80" width="13" height="13" rx="2" fill="#c2410c"/>
+        <text x="204" y="91">XGBoost B2</text>
+        <rect x="344" y="80" width="13" height="13" rx="2" fill="#0f766e"/>
+        <text x="364" y="91">Autoencoder</text>
+      </g>
+
+      <g stroke="#e2e8f0" stroke-width="1">
+        <path d="M154 111 V399 M304 111 V399 M454 111 V399 M604 111 V399 M754 111 V399"/>
+      </g>
+      <g font-size="15" font-weight="bold">
+        <text x="24" y="162">DDoS</text>
+        <text x="24" y="261">Port scan</text>
+        <text x="24" y="360">Botnet</text>
+      </g>
+
+      <g fill="#2563eb">
+        <rect x="154" y="119" width="599.94" height="22" rx="2"/>
+        <rect x="154" y="218" width="596.22" height="22" rx="2"/>
+        <rect x="154" y="317" width="57.06" height="22" rx="2"/>
+      </g>
+      <g fill="#c2410c">
+        <rect x="154" y="147" width="600" height="22" rx="2"/>
+        <rect x="154" y="246" width="5.1" height="22" rx="2"/>
+        <rect x="154" y="345" width="82.32" height="22" rx="2"/>
+      </g>
+      <g fill="#0f766e">
+        <rect x="154" y="175" width="339.12" height="22" rx="2"/>
+        <rect x="154" y="274" width="61.74" height="22" rx="2"/>
+        <rect x="154" y="373" width="35.88" height="22" rx="2"/>
+      </g>
+      <g font-size="13" font-weight="bold">
+        <g fill="#ffffff" text-anchor="end">
+          <text x="745" y="135">99.99%</text>
+          <text x="745" y="163">100.00%</text>
+          <text x="741" y="234">99.37%</text>
+        </g>
+        <text x="502" y="191">56.52%</text>
+        <text x="168" y="262">0.85%</text>
+        <text x="224" y="290">10.29%</text>
+        <text x="220" y="333">9.51%</text>
+        <text x="245" y="361">13.72%</text>
+        <text x="199" y="389">5.98%</text>
+      </g>
+
+      <g font-size="13" text-anchor="middle" fill="#475569">
+        <text x="154" y="422">0%</text>
+        <text x="304" y="422">25%</text>
+        <text x="454" y="422">50%</text>
+        <text x="604" y="422">75%</text>
+        <text x="754" y="422">100%</text>
+      </g>
+    </g>
+  </g>
+</svg>
