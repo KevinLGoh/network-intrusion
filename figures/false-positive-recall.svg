@@ -2,7 +2,7 @@
   <title id="title">False-positive rate and detection recall</title>
   <desc id="description">Measured false-positive rate and overall attack recall respectively: XGBoost A 0.08% and 99.78%, XGBoost B1 1.74% and 99.33%, XGBoost B2 1.52% and 51.48%, autoencoder A 1.64% and 43.30%, autoencoder B 1.42% and 33.85%.</desc>
   <rect width="800" height="400" rx="12" fill="#ffffff"/>
-  <g font-family="'Monaspace Neon', 'Monaspace Neon Var', 'Monaspace Neon Frozen', Monaspace, ui-monospace, Menlo, monospace" fill="#172033">
+  <g font-family="'Liberation Sans', Arial, Helvetica, sans-serif" fill="#172033">
     <text x="24" y="36" font-size="21" font-weight="bold">False-positive rate and detection recall</text>
 
     <g transform="translate(0 -28)">

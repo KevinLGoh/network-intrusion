@@ -2,7 +2,7 @@
   <title id="title">Overall attack detection recall by experiment</title>
   <desc id="description">Experiment A: XGBoost 99.78%, autoencoder 43.30%. Experiment B1: XGBoost 99.33%, autoencoder 33.85%. Experiment B2: XGBoost 51.48%, with the same autoencoder and recall as B1.</desc>
   <rect width="800" height="359" rx="12" fill="#ffffff"/>
-  <g font-family="'Monaspace Neon', 'Monaspace Neon Var', 'Monaspace Neon Frozen', Monaspace, ui-monospace, Menlo, monospace" fill="#172033">
+  <g font-family="'Liberation Sans', Arial, Helvetica, sans-serif" fill="#172033">
     <text x="24" y="36" font-size="21" font-weight="bold">Overall attack detection recall by experiment</text>
 
     <g transform="translate(0 -32)">

@@ -2,7 +2,7 @@
   <title id="title">Chronological data splits for Experiments A and B</title>
   <desc id="description">Experiment A splits flows within each day and class into 59.5% training, 10.5% validation and 30% testing. Experiment B uses the first 85% of flows in each day and class from Monday to Thursday for training, the last 15% for validation and all of Friday for testing.</desc>
   <rect width="1080" height="288" rx="12" fill="#ffffff"/>
-  <g font-family="'Monaspace Neon', 'Monaspace Neon Var', 'Monaspace Neon Frozen', Monaspace, ui-monospace, Menlo, monospace" fill="#172033">
+  <g font-family="'Liberation Sans', Arial, Helvetica, sans-serif" fill="#172033">
     <text x="24" y="36" font-size="19" font-weight="bold">Experiment A: Known attacks</text>
 
     <clipPath id="split-a">

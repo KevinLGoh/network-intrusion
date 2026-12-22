@@ -12,7 +12,7 @@
     </linearGradient>
   </defs>
   <rect width="800" height="884" rx="12" fill="#ffffff"/>
-  <g font-family="'Monaspace Neon', 'Monaspace Neon Var', 'Monaspace Neon Frozen', Monaspace, ui-monospace, Menlo, monospace" fill="#172033">
+  <g font-family="'Liberation Sans', Arial, Helvetica, sans-serif" fill="#172033">
     <text x="24" y="36" font-size="21" font-weight="bold">XGBoost confusion matrix (Experiment A)</text>
 
     <rect x="190" y="64" width="585" height="585" rx="4" fill="#f8fafc"/>

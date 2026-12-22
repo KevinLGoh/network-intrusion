@@ -2,7 +2,7 @@
   <title id="title">Friday recall by unseen attack family</title>
   <desc id="description">Friday recall for XGBoost B1, XGBoost B2 and the autoencoder respectively: DDoS 99.99%, 100%, 56.52%; port scan 99.37%, 0.85%, 10.29%; botnet 9.51%, 13.72%, 5.98%.</desc>
   <rect width="800" height="424" rx="12" fill="#ffffff"/>
-  <g font-family="'Monaspace Neon', 'Monaspace Neon Var', 'Monaspace Neon Frozen', Monaspace, ui-monospace, Menlo, monospace" fill="#172033">
+  <g font-family="'Liberation Sans', Arial, Helvetica, sans-serif" fill="#172033">
     <text x="24" y="36" font-size="21" font-weight="bold">Friday recall by unseen attack family</text>
 
     <g transform="translate(0 -24)">
