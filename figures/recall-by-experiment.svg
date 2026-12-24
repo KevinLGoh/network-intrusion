@@ -21,7 +21,7 @@
         <rect x="126" y="116.46" width="70" height="207.54" rx="3"/>
         <rect x="350" y="117.39" width="70" height="206.61" rx="3"/>
       </g>
-      <rect x="574" y="216.92" width="70" height="107.08" rx="3" fill="#c2410c"/>
+      <rect x="574" y="216.92" width="70" height="107.08" rx="3" fill="#2563eb"/>
       <g fill="#0f766e">
         <rect x="208" y="233.94" width="70" height="90.06" rx="3"/>
         <rect x="432" y="253.59" width="70" height="70.41" rx="3"/>
@@ -30,7 +30,7 @@
       <g font-size="13" font-weight="bold" text-anchor="middle">
         <text x="161" y="106">99.78%</text>
         <text x="385" y="107">99.33%</text>
-        <text x="609" y="207">51.48%</text>
+        <text x="609" y="207" font-weight="bold" font-size="15">51.48%</text>
         <text x="243" y="224">43.30%</text>
         <text x="467" y="244">33.85%</text>
         <text x="691" y="244">33.85%</text>
